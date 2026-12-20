@@ -24,6 +24,12 @@
   .msg:last-child{border-bottom:0}
   .msg .meta{font-size:13px;color:var(--muted)}
   .msg .meta b{color:var(--red);font-size:15px}
+  .msg.n-shamo{border-left:4px solid #4a90d9;padding-left:10px}
+  .msg.n-shamo .meta b{color:#2f6fb3}
+  .msg.n-yoruneru{border-left:4px solid #7b5ea7;padding-left:10px}
+  .msg.n-yoruneru .meta b{color:#644a94}
+  .msg.n-rakina{border-left:4px solid #e05297;padding-left:10px}
+  .msg.n-rakina .meta b{color:#c73e7d}
   .msg .body{white-space:pre-wrap;word-break:break-word}
   .empty{color:var(--muted);text-align:center;padding:20px 0}
   #status{font-size:13px;color:var(--muted);min-height:1.4em}
@@ -83,8 +89,9 @@
       const res = await fetch(SUPABASE_URL + "/rest/v1/messages?select=name,body,created_at&order=created_at.asc&limit=500", {headers});
       if(!res.ok) throw new Error(res.status);
       const rows = await res.json();
+      const cls = {"しゃも":"n-shamo","よるねる":"n-yoruneru","七瀬ラキナ":"n-rakina"};
       $("messages").innerHTML = rows.length ? rows.map(r =>
-        '<div class="msg"><div class="meta"><b>' + esc(r.name) + '</b> ' +
+        '<div class="msg ' + (cls[r.name]||"") + '"><div class="meta"><b>' + esc(r.name) + '</b> ' +
         new Date(r.created_at).toLocaleString("ja-JP",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"}) +
         '</div><div class="body">' + esc(r.body) + '</div></div>'
       ).join("") : '<div class="empty">まだ書き込みはありません。最初の連絡をどうぞ。</div>';
