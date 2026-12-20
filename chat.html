@@ -60,6 +60,8 @@
     </select>
     <label for="body">メッセージ</label>
     <textarea id="body" maxlength="1000" placeholder="連絡を書いてください"></textarea>
+    <label for="file">画像・ファイル（任意、10MBまで）</label>
+    <input id="file" type="file">
     <button id="send" type="button">送る</button>
   </section>
 </main>
@@ -85,6 +87,15 @@
   function esc(s){
     return s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   }
+  function renderBody(s){
+    return esc(s).replace(/\[file:(https:\/\/[^\]\s]+)\|([^\]]*)\]/g, (m, url, label) => {
+      const name = decodeURIComponent(label || "ファイル");
+      if (/\.(png|jpe?g|gif|webp|svg|avif)(\?|$)/i.test(url)) {
+        return '<br><a href="' + url + '" target="_blank" rel="noopener"><img src="' + url + '" alt="' + esc(name) + '" style="max-width:100%;border-radius:14px;margin-top:6px"></a>';
+      }
+      return '<br><a href="' + url + '" target="_blank" rel="noopener" download>📎 ' + esc(name) + '</a>';
+    });
+  }
   async function load(){
     try{
       const res = await fetch(SUPABASE_URL + "/rest/v1/messages?select=name,body,created_at&order=created_at.asc&limit=500", {headers});
@@ -94,7 +105,7 @@
       $("messages").innerHTML = rows.length ? rows.map(r =>
         '<div class="msg ' + (cls[r.name]||"") + '"><div class="meta"><b>' + esc(r.name) + '</b> ' +
         new Date(r.created_at).toLocaleString("ja-JP",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"}) +
-        '</div><div class="body">' + esc(r.body) + '</div></div>'
+        '</div><div class="body">' + renderBody(r.body) + '</div></div>'
       ).join("") : '<div class="empty">まだ書き込みはありません。最初の連絡をどうぞ。</div>';
       $("status").textContent = "";
     }catch(e){
@@ -118,10 +129,28 @@
   $("enter").addEventListener("click", enter);
   $("pass").addEventListener("keydown", e => { if(e.key === "Enter") enter(); });
   $("send").addEventListener("click", async () => {
-    const body = $("body").value.trim();
-    if(!body) return;
+    let body = $("body").value.trim();
+    const file = $("file").files[0];
+    if(!body && !file) return;
+    if(file && file.size > 10 * 1024 * 1024){
+      $("status").textContent = "ファイルが大きすぎます（10MBまで）。";
+      return;
+    }
     $("send").disabled = true;
     try{
+      if(file){
+        $("status").textContent = "ファイルを送っています…";
+        const ext = (file.name.split(".").pop() || "bin").replace(/[^a-zA-Z0-9]/g, "").slice(0, 10) || "bin";
+        const path = Date.now() + "-" + Math.random().toString(36).slice(2, 8) + "." + ext;
+        const up = await fetch(SUPABASE_URL + "/storage/v1/object/chat-files/" + path, {
+          method:"POST",
+          headers:{"apikey":SUPABASE_ANON_KEY, "Authorization":"Bearer " + SUPABASE_ANON_KEY, "Content-Type": file.type || "application/octet-stream"},
+          body: file
+        });
+        if(!up.ok) throw new Error(up.status);
+        const url = SUPABASE_URL + "/storage/v1/object/public/chat-files/" + path;
+        body = (body ? body + "\n" : "") + "[file:" + url + "|" + encodeURIComponent(file.name) + "]";
+      }
       const res = await fetch(SUPABASE_URL + "/rest/v1/messages", {
         method:"POST",
         headers:{...headers, "Prefer":"return=minimal"},
@@ -129,6 +158,7 @@
       });
       if(!res.ok) throw new Error(res.status);
       $("body").value = "";
+      $("file").value = "";
       await load();
     }catch(e){
       $("status").textContent = "送れませんでした。少し待ってもう一度試してください。";
