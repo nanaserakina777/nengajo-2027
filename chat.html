@@ -113,9 +113,7 @@
       const rows = await res.json();
       rows.reverse();
       const cls = {"しゃも":"n-shamo","よるねる":"n-yoruneru","七瀬ラキナ":"n-rakina"};
-    
-     if(!rows.length){
-        $("messages").innerHTML = '<div class="empty">まだ書き込みはありません。最初の連絡をどうぞ。</div>';
+     if(!rows.length)        $("messages").innerHTML = '<div class="empty">まだ書き込みはありません。最初の連絡をどうぞ。</div>';
       } else {
         const closedDays = new Set(JSON.parse(localStorage.getItem("nengajo-closed-days") || "[]"));
         const todayKey = new Date().toLocaleDateString("sv-SE",{timeZone:"Asia/Tokyo"});
