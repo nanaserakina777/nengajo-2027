@@ -108,14 +108,13 @@
   }
   async function load(){
     try{
-      const res = await fetch(SUPABASE_URL + "/rest/v1/messages?select=name,body,created_at&order=desc&lim                             it=500", 
-      {headers});
+      const res = await fetch(SUPABASE_URL + "/rest/v1/messages?select=name,body,created_at&order=desc&lim                             it=500", {headers});
             if(!res.ok) throw new Error(res.status);
       const rows = await res.json();
       rows.reverse();
       const cls = {"しゃも":"n-shamo","よるねる":"n-yoruneru","七瀬ラキナ":"n-rakina"};
     
-      if(!rows.length){
+     if(!rows.length){
         $("messages").innerHTML = '<div class="empty">まだ書き込みはありません。最初の連絡をどうぞ。</div>';
       } else {
         const closedDays = new Set(JSON.parse(localStorage.getItem("nengajo-closed-days") || "[]"));
