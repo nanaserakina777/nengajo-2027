@@ -28,8 +28,10 @@
   .badge{display:inline-block;background:#fff6df;color:#8a6d1a;border:1px solid var(--gold);border-radius:999px;padding:2px 14px;font-size:13px}
   input[type=search]{width:100%;padding:12px 16px;border:1px solid var(--line);border-radius:999px;font-size:16px;font-family:inherit;background:#fff}
   .empty{color:var(--muted);text-align:center;padding:28px 0}
-  ul.roster{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
-  ul.roster li{border:1px solid var(--line);border-radius:18px;padding:12px;background:#fff}
+  ul.roster{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+  ul.roster li{position:relative;background:linear-gradient(180deg,#FFFDF8,#FFF6E3);border:1.5px solid #D9B45B;border-radius:14px;padding:18px 16px 14px 66px;box-shadow:0 2px 8px rgba(122,46,14,.08)}
+  ul.roster li::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;border-radius:14px 14px 0 0;background:repeating-linear-gradient(90deg,#B33A2B 0 26px,#FFF6E3 26px 34px,#D9A62E 34px 60px)}
+  ul.roster .badge{position:absolute;left:14px;top:18px;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F8DC8A,#D9A62E 70%,#B9821F);color:#6E2A0C;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-weight:700;font-size:19px;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 2px rgba(255,255,255,.45)}
   ul.roster a{color:var(--red);font-weight:700;text-decoration:none}
   ul.roster .who{font-weight:700;margin-bottom:4px}
   .pager{display:flex;gap:12px;justify-content:center;align-items:center;margin-top:18px}
@@ -95,7 +97,7 @@
     if (page > pages) page = pages;
     const view = rows.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
     list.innerHTML = view.map(p =>
-      '<li><div class="who">投稿者：' + p.author + '</div><a href="' + p.url + '" target="_blank" rel="noopener">' + p.title + '</a></li>'
+      '<li><span class="badge">賀</span><div class="who">投稿者：' + p.author + '</div><a href="' + p.url + '" target="_blank" rel="noopener">' + p.title + '</a></li>'
     ).join('');
     empty.style.display = rows.length ? 'none' : 'block';
     if (PARTICIPANTS.length && !rows.length) empty.textContent = '見つかりませんでした。';
