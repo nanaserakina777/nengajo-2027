@@ -31,6 +31,7 @@
   ul.roster{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
   ul.roster li{border:1px solid var(--line);border-radius:18px;padding:12px;background:#fff}
   ul.roster a{color:var(--red);font-weight:700;text-decoration:none}
+  ul.roster .who{font-weight:700;margin-bottom:4px}
   .chatbtn{display:inline-block;background:var(--red);color:#fff;font-weight:700;text-decoration:none;padding:13px 34px;border-radius:999px;box-shadow:0 3px 10px rgba(199,62,46,.3)}
   footer{text-align:center;color:var(--muted);font-size:13px;padding:0 18px 40px}
 </style>
@@ -73,18 +74,18 @@
 </main>
 <footer>年賀状企画 主催：しゃも／よるねる／七瀬ラキナ</footer>
 <script>
-  // 参加者が増えたらここに追加する: {name:"表示名", url:"参加記事URL"}
+  // 参加者が増えたらここに追加する: {author:"投稿者名", title:"記事タイトル", url:"参加記事URL"}
   const PARTICIPANTS = [
-    {name:"【企画】大当たり年賀状2027、はじまります！", url:"https://note.com/nanaserakina777/n/nf07a22d12c42"}
+    {author:"七瀬ラキナ", title:"【企画】大当たり年賀状2027、はじまります！", url:"https://note.com/nanaserakina777/n/nf07a22d12c42"}
   ];
   const list = document.getElementById('roster');
   const empty = document.getElementById('empty');
   const q = document.getElementById('q');
   function render(){
     const word = q.value.trim();
-    const rows = PARTICIPANTS.filter(p => !word || p.name.includes(word));
+    const rows = PARTICIPANTS.filter(p => !word || p.author.includes(word) || p.title.includes(word));
     list.innerHTML = rows.map(p =>
-      '<li><a href="' + p.url + '" target="_blank" rel="noopener">' + p.name + '</a></li>'
+      '<li><div class="who">投稿者：' + p.author + '</div><a href="' + p.url + '" target="_blank" rel="noopener">' + p.title + '</a></li>'
     ).join('');
     empty.style.display = rows.length ? 'none' : 'block';
     if (PARTICIPANTS.length && !rows.length) empty.textContent = '見つかりませんでした。';
