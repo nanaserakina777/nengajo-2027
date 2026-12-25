@@ -32,6 +32,9 @@
   ul.roster li{border:1px solid var(--line);border-radius:18px;padding:12px;background:#fff}
   ul.roster a{color:var(--red);font-weight:700;text-decoration:none}
   ul.roster .who{font-weight:700;margin-bottom:4px}
+  .pager{display:flex;gap:12px;justify-content:center;align-items:center;margin-top:18px}
+  .pager button{font-family:inherit;font-size:15px;font-weight:700;padding:8px 20px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--red);cursor:pointer}
+  .pager button:disabled{opacity:.4;cursor:default}
   .chatbtn{display:inline-block;background:var(--red);color:#fff;font-weight:700;text-decoration:none;padding:13px 34px;border-radius:999px;box-shadow:0 3px 10px rgba(199,62,46,.3)}
   footer{text-align:center;color:var(--muted);font-size:13px;padding:0 18px 40px}
 </style>
@@ -70,6 +73,7 @@
     <input type="search" id="q" placeholder="名前で検索" aria-label="名前で検索">
     <div class="empty" id="empty">まだ参加者は載っていません。集まり次第、ここに追加していきます。</div>
     <ul class="roster" id="roster"></ul>
+        <div class="pager" id="pager"></div>
   </section>
 </main>
 <footer>年賀状企画 主催：しゃも／よるねる／七瀬ラキナ</footer>
@@ -81,16 +85,29 @@
   const list = document.getElementById('roster');
   const empty = document.getElementById('empty');
   const q = document.getElementById('q');
+    const PAGE_SIZE = 20;
+    let page = 1;
+    const pager = document.getElementById('pager');
   function render(){
     const word = q.value.trim();
     const rows = PARTICIPANTS.filter(p => !word || p.author.includes(word) || p.title.includes(word));
-    list.innerHTML = rows.map(p =>
+    const pages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
+    if (page > pages) page = pages;
+    const view = rows.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+    list.innerHTML = view.map(p =>
       '<li><div class="who">投稿者：' + p.author + '</div><a href="' + p.url + '" target="_blank" rel="noopener">' + p.title + '</a></li>'
     ).join('');
     empty.style.display = rows.length ? 'none' : 'block';
     if (PARTICIPANTS.length && !rows.length) empty.textContent = '見つかりませんでした。';
+    if (!rows.length || pages <= 1) { pager.innerHTML = ''; return; }
+    pager.innerHTML =
+        '<button type="button" id="prev"' + (page <= 1 ? ' disabled' : '') + '>← 前へ</button>' +
+      '<span>' + page + ' / ' + pages + ' ページ（全' + rows.length + '件）</span>' +
+      '<button type="button" id="next"' + (page >= pages ? ' disabled' : '') + '>次へ →</button>';
+    document.getElementById('prev').addEventListener('click', () => { page--; render(); });
+    document.getElementById('next').addEventListener('click', () => { page++; render(); });
   }
-  q.addEventListener('input', render);
+q.addEventListener('input', () => { page = 1; render(); });
   render();
 </script>
 </body>
