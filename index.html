@@ -26,6 +26,7 @@
   .org.c3 .dot{background:var(--pink)}
   .org.c3 b{color:#c73e7d}
   .badge{display:inline-block;background:#fff6df;color:#8a6d1a;border:1px solid var(--gold);border-radius:999px;padding:2px 14px;font-size:13px}
+  .tag{display:inline-block;background:#eef4fb;color:#2f5aa8;border:1px solid #9db9dd;border-radius:999px;padding:0 10px;font-size:12px;margin-left:8px;vertical-align:1px}
   input[type=search]{width:100%;padding:12px 16px;border:1px solid var(--line);border-radius:999px;font-size:16px;font-family:inherit;background:#fff}
   .empty{color:var(--muted);text-align:center;padding:28px 0}
   ul.roster{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
@@ -87,7 +88,11 @@
     {author:"よるねる", title:"初心者必見！！　年賀状🎍かわいくできるんだが！？ 【はじめての企画】", url:"https://note.com/lazy_user_online/n/nf3d8f20a3e82"},
     {author:"浅野蓮",title:"【#大当年賀2027】よるねるさんの年賀ぷろんぷとで、ちびキャラ年賀状を作ってみた",url:"https://note.com/asanoren/n/n784203bb463d"},
     {author:"ビット娘 bitco", title:"ビット娘のFreedom Radio｜深夜の特別放送「口癖と年賀状、作ってみた！」", url:"https://note.com/bitco_mojihokori/n/n016d5902fe7b"},
-    {author:"わかモン", title:"【お題発表】お正月まで待てない！！みんなで楽しむ新春創作びより✨️🌱日常びより「2027」", url:"https://note.com/wakamon_manga/n/nb5c2170d7e87"}
+    {author:"わかモン", title:"【お題発表】お正月まで待てない！！みんなで楽しむ新春創作びより✨️🌱日常びより「2027」", url:"https://note.com/wakamon_manga/n/nb5c2170d7e87"},
+    {author:"遊流亭よたろう", title:"年末年始、募集してる企画。", url:"https://note.com/4i1d0m6k/n/n29d2851bcfca", tag:"紹介"},
+    {author:"よるねる", title:"神様に見つかっているのに、神様を追いかけてはいけないらしいんだが？！🤣", url:"https://note.com/lazy_user_online/n/n9daea8e28b6b", tag:"紹介"},
+    {author:"弁護士　岡本卓大", title:"神武征討記外伝「専業主夫ハニマル君の年末」", url:"https://note.com/okamoto_takuo/n/n8ca4bad12b06", tag:"紹介"},
+    {author:"星詠の館", title:"〖フォロバ100〗今週もありがとうございました｜スキをくださった698名と相互901名のご紹介（12月27日）", url:"https://note.com/hoshiyomi_yakata/n/nc4caa3f730af", tag:"紹介"}
   ];
   const list = document.getElementById('roster');
   const empty = document.getElementById('empty');
@@ -102,7 +107,7 @@
     if (page > pages) page = pages;
     const view = rows.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
     list.innerHTML = view.map(p =>
-      '<li><span class="badge">賀</span><div class="who">投稿者：' + p.author + '</div><a href="' + p.url + '" target="_blank" rel="noopener">' + p.title + '</a></li>'
+      '<li><span class="badge">賀</span><div class="who">投稿者：' + p.author + (p.tag ? '<span class="tag">' + p.tag + '</span>' : '') + '</div><a href="' + p.url + '" target="_blank" rel="noopener">' + p.title + '</a></li>'
     ).join('');
     empty.style.display = rows.length ? 'none' : 'block';
     if (PARTICIPANTS.length && !rows.length) empty.textContent = '見つかりませんでした。';
