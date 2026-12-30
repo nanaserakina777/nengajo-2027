@@ -51,6 +51,29 @@
   .mcard .mimg{display:block;border-radius:14px;overflow:hidden;border:2px solid var(--line);background:#fff}
   .mcard img{display:block;width:100%;height:252px;object-fit:cover}
   .mcard .mname{display:block;text-align:center;font-weight:700;font-size:14px;margin-top:7px}
+  .omk-body{text-align:center}
+  .omk-sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .omk-btn{font-family:inherit;font-size:18px;font-weight:700;padding:15px 36px;border-radius:999px;border:2px solid var(--gold);background:linear-gradient(180deg,#e07856,#c73e2e);color:#fff;cursor:pointer;box-shadow:0 4px 14px rgba(199,62,46,.35);min-width:250px}
+  .omk-btn:active{transform:scale(.97)}
+  .omk-result{margin:20px auto 4px;max-width:340px;background:linear-gradient(180deg,#FFFDF8,#FFF6E3);border:2px solid var(--gold);border-radius:18px;padding:18px 16px;box-shadow:0 6px 20px rgba(122,46,14,.14)}
+  .omk-result.pop{animation:omkpop .55s ease}
+  @keyframes omkpop{0%{transform:scale(.6) rotate(-3deg);opacity:0}60%{transform:scale(1.05) rotate(1deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+  .omk-fortune{font-family:"Yuji Syuku","Hiragino Mincho ProN","Yu Mincho",serif;font-size:32px;font-weight:700;color:var(--red);margin:2px 0 4px}
+  .omk-comment{font-size:14px;margin:0 0 12px}
+  .omk-img{display:block;width:100%;max-width:250px;height:auto;margin:0 auto;border-radius:14px;border:2px solid var(--line)}
+  .omk-author{font-weight:700;margin:12px 0 2px}
+  .omk-link{display:inline-block;margin-top:8px;background:#fff;border:1.5px solid var(--gold);color:var(--red);font-weight:700;text-decoration:none;padding:9px 22px;border-radius:999px}
+  .omk-again{display:block;margin:14px auto 0;font-family:inherit;font-size:15px;font-weight:700;padding:11px 26px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--red);cursor:pointer;min-width:200px}
+  .player{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .pl-btn{flex:0 0 auto;width:68px;height:68px;border-radius:50%;border:2px solid var(--gold);background:linear-gradient(180deg,#e07856,#c73e2e);color:#fff;font-size:25px;cursor:pointer;box-shadow:0 4px 14px rgba(199,62,46,.35);display:flex;align-items:center;justify-content:center;padding:0}
+  .pl-btn:active{transform:scale(.96)}
+  .pl-info{flex:1 1 220px;min-width:200px}
+  .pl-title{font-weight:700;font-size:17px}
+  .pl-sub{color:var(--muted);font-size:13px;margin-bottom:8px}
+  .pl-bar{height:12px;background:#f0e2c8;border-radius:999px;cursor:pointer;overflow:hidden}
+  .pl-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--gold),var(--red));border-radius:999px}
+  .pl-time{font-size:12px;color:var(--muted);margin-top:5px}
+  @media (prefers-reduced-motion: reduce){.omk-result.pop{animation:none}}
   footer{text-align:center;color:var(--muted);font-size:13px;padding:0 18px 40px}
 </style>
 </head>
@@ -125,6 +148,36 @@
       <a class="mcard" href="https://note.com/go_kaminari/n/na3a3b94a796e" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><span class="mimg"><img src="assets/nengajo/kaminari-1.webp" alt="神成 轟さんの年賀状" loading="lazy"></span><span class="mname">神成 轟</span></a>
       <a class="mcard" href="https://note.com/go_kaminari/n/na3a3b94a796e" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><span class="mimg"><img src="assets/nengajo/kaminari-2.webp" alt="神成 轟さんの年賀状" loading="lazy"></span><span class="mname">神成 轟</span></a>
     </div></div>
+  </section>
+
+  <section>
+    <h2>年賀状おみくじ</h2>
+    <div class="omk-body">
+      <p class="omk-sub">当たりの精霊・七瀬ラキナのおみくじ。みんなの年賀状の中から1枚が出てきます。悪い結果は入っていません。</p>
+      <button class="omk-btn" id="omkBtn" type="button">🎍 年賀状おみくじを引く</button>
+      <div class="omk-result" id="omkResult" hidden>
+        <div class="omk-fortune" id="omkFortune"></div>
+        <p class="omk-comment" id="omkComment"></p>
+        <img class="omk-img" id="omkImg" src="" alt="">
+        <div class="omk-author" id="omkAuthor"></div>
+        <a class="omk-link" id="omkLink" href="#" target="_blank" rel="noopener">この年賀状の記事を読む</a>
+        <button class="omk-again" id="omkAgain" type="button">もう一度引く</button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>企画歌</h2>
+    <div class="player">
+      <button class="pl-btn" id="plBtn" type="button" aria-label="企画歌を再生">▶</button>
+      <div class="pl-info">
+        <div class="pl-title">『届け！ネオン年賀状』</div>
+        <div class="pl-sub">歌：七瀬ラキナ（年賀状企画のテーマソング）</div>
+        <div class="pl-bar" id="plBar"><div class="pl-fill" id="plFill"></div></div>
+        <div class="pl-time"><span id="plCur">0:00</span> / <span id="plDur">2:54</span></div>
+      </div>
+    </div>
+    <audio id="plAudio" src="assets/todoke-neon-nengajo.mp3" preload="metadata"></audio>
   </section>
 
   <section>
@@ -295,6 +348,71 @@
   mq.addEventListener('pointerup', mqDragEnd);
   mq.addEventListener('pointercancel', mqDragEnd);
   if (mqReduced.addEventListener) mqReduced.addEventListener('change', function(){ if (mqMode === 'auto') mqStartAuto(mqCurrentOffset()); });
+
+  // 年賀状おみくじ：ギャラリーの年賀状18枚からランダムで1枚を引き、
+  // 当たり系の運勢（悪い結果なし）を付けて大きく表示する。
+  var OMK_FORTUNES = [
+    {t:'超大当たり！', w:1, c:'今年はとびきりの一年になりそう。大きな当たりが近づいています。'},
+    {t:'777当たり！', w:2, c:'7がそろう強運の予感。当たりの精霊も太鼓判です。'},
+    {t:'大当たり！', w:4, c:'ラッキー全開。気になっていたことに挑戦すると当たりそう。'},
+    {t:'キュイン当たり！', w:3, c:'ドキドキする知らせや出会いが近づいています。'},
+    {t:'中当たり！', w:4, c:'いいことの芽が出ています。あせらず育てていきましょう。'},
+    {t:'ネオン当たり！', w:3, c:'あなたの魅力が光る一年に。目立つことを恐れずに。'},
+    {t:'小当たり！', w:4, c:'小さな嬉しいことがちょこちょこ起きる、ほっこりした一年に。'}
+  ];
+  var omkCards = Array.prototype.slice.call(document.querySelectorAll('#mtrack .mcard:not([aria-hidden])')).map(function(a){
+    var img = a.querySelector('img');
+    var name = a.querySelector('.mname');
+    return { src: img ? img.getAttribute('src') : '', name: name ? name.textContent : '', url: a.getAttribute('href') };
+  });
+  var omkResult = document.getElementById('omkResult');
+  function omkPickFortune(){
+    var total = OMK_FORTUNES.reduce(function(s, f){ return s + f.w; }, 0);
+    var r = Math.random() * total;
+    for (var i = 0; i < OMK_FORTUNES.length; i++) { r -= OMK_FORTUNES[i].w; if (r < 0) return OMK_FORTUNES[i]; }
+    return OMK_FORTUNES[OMK_FORTUNES.length - 1];
+  }
+  function omkDraw(){
+    if (!omkCards.length) return;
+    var card = omkCards[Math.floor(Math.random() * omkCards.length)];
+    var f = omkPickFortune();
+    document.getElementById('omkFortune').textContent = f.t;
+    document.getElementById('omkComment').textContent = f.c;
+    var img = document.getElementById('omkImg');
+    img.src = card.src;
+    img.alt = card.name + 'さんの年賀状';
+    document.getElementById('omkAuthor').textContent = card.name + ' さんの年賀状';
+    document.getElementById('omkLink').href = card.url;
+    omkResult.hidden = false;
+    omkResult.classList.remove('pop');
+    void omkResult.offsetWidth; // アニメーションを毎回再生するためのリフロー
+    omkResult.classList.add('pop');
+  }
+  document.getElementById('omkBtn').addEventListener('click', omkDraw);
+  document.getElementById('omkAgain').addEventListener('click', omkDraw);
+
+  // 企画歌プレイヤー：自動再生はしない。ボタンを押したら鳴る。
+  var plAudio = document.getElementById('plAudio');
+  var plBtn = document.getElementById('plBtn');
+  var plFill = document.getElementById('plFill');
+  var plCur = document.getElementById('plCur');
+  var plDur = document.getElementById('plDur');
+  function plFmt(s){ if (!isFinite(s)) return '0:00'; s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+  plAudio.addEventListener('loadedmetadata', function(){ plDur.textContent = plFmt(plAudio.duration); });
+  plAudio.addEventListener('timeupdate', function(){
+    if (plAudio.duration) plFill.style.width = (plAudio.currentTime / plAudio.duration * 100) + '%';
+    plCur.textContent = plFmt(plAudio.currentTime);
+  });
+  plAudio.addEventListener('ended', function(){ plBtn.textContent = '▶'; plBtn.setAttribute('aria-label', '企画歌を再生'); });
+  plBtn.addEventListener('click', function(){
+    if (plAudio.paused) { plAudio.play(); plBtn.textContent = '⏸'; plBtn.setAttribute('aria-label', '企画歌を止める'); }
+    else { plAudio.pause(); plBtn.textContent = '▶'; plBtn.setAttribute('aria-label', '企画歌を再生'); }
+  });
+  document.getElementById('plBar').addEventListener('click', function(e){
+    if (!plAudio.duration) return;
+    var r = this.getBoundingClientRect();
+    plAudio.currentTime = (e.clientX - r.left) / r.width * plAudio.duration;
+  });
 </script>
 </body>
 </html>
