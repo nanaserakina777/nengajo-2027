@@ -230,6 +230,24 @@
     if (mqResumeTimer) clearTimeout(mqResumeTimer);
     mqResumeTimer = setTimeout(function(){ if (mqMode === 'manual' && !mqStopped) mqStartAuto(mqOff); }, 3500);
   }
+  // 開くたびにカードの並びをランダムにする。
+  // 前半セットをシャッフルし、その並びのまま複製して後半セットを作り直すことで、
+  // translateX(-50%) のループの継ぎ目がずれないようにする。
+  (function mqShuffle(){
+    var cards = Array.prototype.slice.call(mtrack.querySelectorAll('.mcard:not([aria-hidden])'));
+    for (var i = cards.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = cards[i]; cards[i] = cards[j]; cards[j] = tmp;
+    }
+    mtrack.textContent = '';
+    cards.forEach(function(c){ mtrack.appendChild(c); });
+    cards.forEach(function(c){
+      var d = c.cloneNode(true);
+      d.setAttribute('aria-hidden', 'true');
+      d.setAttribute('tabindex', '-1');
+      mtrack.appendChild(d);
+    });
+  })();
   mqStartAuto(0);
 
   mqBtn.addEventListener('click', function(){
