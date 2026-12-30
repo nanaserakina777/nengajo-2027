@@ -39,6 +39,18 @@
   .pager button{font-family:inherit;font-size:15px;font-weight:700;padding:8px 20px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--red);cursor:pointer}
   .pager button:disabled{opacity:.4;cursor:default}
   .chatbtn{display:inline-block;background:var(--red);color:#fff;font-weight:700;text-decoration:none;padding:13px 34px;border-radius:999px;box-shadow:0 3px 10px rgba(199,62,46,.3)}
+  .mq-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .mq-head h2{margin:0}
+  .mq-head .spacer{flex:1}
+  .mq-toggle{font-family:inherit;font-size:13px;font-weight:700;padding:6px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--red);cursor:pointer}
+  .mq-sub{color:var(--muted);font-size:14px;margin:8px 0 6px}
+  .marquee{overflow-x:auto;overflow-y:hidden;border-radius:18px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+  .marquee::-webkit-scrollbar{display:none}
+  .mtrack{display:flex;width:max-content;padding:6px 2px}
+  .mcard{flex:0 0 auto;width:228px;margin-right:14px;text-decoration:none;color:var(--ink)}
+  .mcard .mimg{display:block;border-radius:14px;overflow:hidden;border:2px solid var(--line);background:#fff}
+  .mcard img{display:block;width:100%;height:126px;object-fit:cover}
+  .mcard .mname{display:block;text-align:center;font-weight:700;font-size:14px;margin-top:7px}
   footer{text-align:center;color:var(--muted);font-size:13px;padding:0 18px 40px}
 </style>
 </head>
@@ -72,11 +84,41 @@
   </section>
 
   <section>
+    <div class="mq-head"><h2>みんなの年賀状ギャラリー</h2><span class="spacer"></span>
+    <button class="mq-toggle" id="mqToggle" type="button">流れを止める</button></div>
+    <p class="mq-sub">参加者さんの年賀状が横に流れていきます。カードを押すと記事へ。流れはボタンやホバーで止められます。</p>
+    <div class="marquee" id="marquee"><div class="mtrack" id="mtrack">
+      <a class="mcard" href="https://note.com/nanaserakina777/n/nf07a22d12c42" target="_blank" rel="noopener"><span class="mimg"><img src="assets/cards/card-rakina.webp" alt="七瀬ラキナさんの年賀状" loading="lazy"></span><span class="mname">七瀬ラキナ</span></a>
+      <a class="mcard" href="https://note.com/shamo_jiro60/n/n93793a5ec2ea" target="_blank" rel="noopener"><span class="mimg"><img src="assets/cards/card-shamo.webp" alt="しゃも次郎丨しゃも猫さんの年賀状" loading="lazy"></span><span class="mname">しゃも次郎丨しゃも猫</span></a>
+      <a class="mcard" href="https://note.com/lazy_user_online/n/nf3d8f20a3e82" target="_blank" rel="noopener"><span class="mimg"><img src="assets/cards/card-yoruneru.webp" alt="よるねるさんの年賀状" loading="lazy"></span><span class="mname">よるねる</span></a>
+      <a class="mcard" href="https://note.com/asanoren/n/n784203bb463d" target="_blank" rel="noopener"><span class="mimg"><img src="assets/cards/card-asano.webp" alt="浅野蓮さんの年賀状" loading="lazy"></span><span class="mname">浅野蓮</span></a>
+      <a class="mcard" href="https://note.com/bitco_mojihokori/n/n016d5902fe7b" target="_blank" rel="noopener"><span class="mimg"><img src="assets/cards/card-bitco.webp" alt="ビット娘 bitcoさんの年賀状" loading="lazy"></span><span class="mname">ビット娘 bitco</span></a>
+      <a class="mcard" href="https://note.com/wakamon_manga/n/nb5c2170d7e87" target="_blank" rel="noopener"><span class="mimg"><img src="assets/cards/card-wakamon.webp" alt="わかモンさんの年賀状" loading="lazy"></span><span class="mname">わかモン</span></a>
+      <a class="mcard" href="https://note.com/suiriu_noote2222/n/n22dcab01112f" target="_blank" rel="noopener"><span class="mimg"><img src="assets/cards/card-suiriu.webp" alt="すいりうのーとさんの年賀状" loading="lazy"></span><span class="mname">すいりうのーと</span></a>
+      <a class="mcard" href="https://note.com/juicy_azalea1208/n/na231ced1d393" target="_blank" rel="noopener"><span class="mimg"><img src="assets/cards/card-chobi.webp" alt="ちょびチョコさんの年賀状" loading="lazy"></span><span class="mname">ちょびチョコ</span></a>
+      <a class="mcard" href="https://note.com/fit_gibbon865/n/nbc02660406c8" target="_blank" rel="noopener"><span class="mimg"><img src="assets/cards/card-orekun.webp" alt="おれくんさんの年賀状" loading="lazy"></span><span class="mname">おれくん</span></a>
+      <a class="mcard" href="https://note.com/kocori256/n/n2baf5c2e9ea5" target="_blank" rel="noopener"><span class="mimg"><img src="assets/cards/card-rana.webp" alt="ラナさんの年賀状" loading="lazy"></span><span class="mname">ラナ</span></a>
+      <a class="mcard" href="https://note.com/go_kaminari/n/na3a3b94a796e" target="_blank" rel="noopener"><span class="mimg"><img src="assets/cards/card-kaminari.webp" alt="神成 轟さんの年賀状" loading="lazy"></span><span class="mname">神成 轟</span></a>
+      <a class="mcard" href="https://note.com/nanaserakina777/n/nf07a22d12c42" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><span class="mimg"><img src="assets/cards/card-rakina.webp" alt="七瀬ラキナさんの年賀状" loading="lazy"></span><span class="mname">七瀬ラキナ</span></a>
+      <a class="mcard" href="https://note.com/shamo_jiro60/n/n93793a5ec2ea" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><span class="mimg"><img src="assets/cards/card-shamo.webp" alt="しゃも次郎丨しゃも猫さんの年賀状" loading="lazy"></span><span class="mname">しゃも次郎丨しゃも猫</span></a>
+      <a class="mcard" href="https://note.com/lazy_user_online/n/nf3d8f20a3e82" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><span class="mimg"><img src="assets/cards/card-yoruneru.webp" alt="よるねるさんの年賀状" loading="lazy"></span><span class="mname">よるねる</span></a>
+      <a class="mcard" href="https://note.com/asanoren/n/n784203bb463d" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><span class="mimg"><img src="assets/cards/card-asano.webp" alt="浅野蓮さんの年賀状" loading="lazy"></span><span class="mname">浅野蓮</span></a>
+      <a class="mcard" href="https://note.com/bitco_mojihokori/n/n016d5902fe7b" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><span class="mimg"><img src="assets/cards/card-bitco.webp" alt="ビット娘 bitcoさんの年賀状" loading="lazy"></span><span class="mname">ビット娘 bitco</span></a>
+      <a class="mcard" href="https://note.com/wakamon_manga/n/nb5c2170d7e87" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><span class="mimg"><img src="assets/cards/card-wakamon.webp" alt="わかモンさんの年賀状" loading="lazy"></span><span class="mname">わかモン</span></a>
+      <a class="mcard" href="https://note.com/suiriu_noote2222/n/n22dcab01112f" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><span class="mimg"><img src="assets/cards/card-suiriu.webp" alt="すいりうのーとさんの年賀状" loading="lazy"></span><span class="mname">すいりうのーと</span></a>
+      <a class="mcard" href="https://note.com/juicy_azalea1208/n/na231ced1d393" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><span class="mimg"><img src="assets/cards/card-chobi.webp" alt="ちょびチョコさんの年賀状" loading="lazy"></span><span class="mname">ちょびチョコ</span></a>
+      <a class="mcard" href="https://note.com/fit_gibbon865/n/nbc02660406c8" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><span class="mimg"><img src="assets/cards/card-orekun.webp" alt="おれくんさんの年賀状" loading="lazy"></span><span class="mname">おれくん</span></a>
+      <a class="mcard" href="https://note.com/kocori256/n/n2baf5c2e9ea5" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><span class="mimg"><img src="assets/cards/card-rana.webp" alt="ラナさんの年賀状" loading="lazy"></span><span class="mname">ラナ</span></a>
+      <a class="mcard" href="https://note.com/go_kaminari/n/na3a3b94a796e" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><span class="mimg"><img src="assets/cards/card-kaminari.webp" alt="神成 轟さんの年賀状" loading="lazy"></span><span class="mname">神成 轟</span></a>
+    </div></div>
+  </section>
+
+  <section>
     <h2>参加者名簿</h2>
     <input type="search" id="q" placeholder="名前で検索" aria-label="名前で検索">
     <div class="empty" id="empty">まだ参加者は載っていません。集まり次第、ここに追加していきます。</div>
     <ul class="roster" id="roster"></ul>
-        <div class="pager" id="pager"></div>
+    <div class="pager" id="pager"></div>
   </section>
 </main>
 <footer>年賀状企画 主催：しゃも／よるねる／七瀬ラキナ</footer>
@@ -86,7 +128,7 @@
     {author:"七瀬ラキナ", title:"【企画】大当たり年賀状2027、はじまります！", url:"https://note.com/nanaserakina777/n/nf07a22d12c42"},
     {author:"しゃも次郎丨しゃも猫", title:"年賀状作成プロンプトを配布【よるねるさん 七瀬ラキナさん しゃも次郎 企画】【大当年賀状2027】", url:"https://note.com/shamo_jiro60/n/n93793a5ec2ea"},
     {author:"よるねる", title:"初心者必見！！　年賀状🎍かわいくできるんだが！？ 【はじめての企画】", url:"https://note.com/lazy_user_online/n/nf3d8f20a3e82"},
-    {author:"浅野蓮",title:"【#大当年賀2027】よるねるさんの年賀ぷろんぷとで、ちびキャラ年賀状を作ってみた",url:"https://note.com/asanoren/n/n784203bb463d"},
+    {author:"浅野蓮", title:"【#大当年賀2027】よるねるさんの年賀ぷろんぷとで、ちびキャラ年賀状を作ってみた", url:"https://note.com/asanoren/n/n784203bb463d"},
     {author:"ビット娘 bitco", title:"ビット娘のFreedom Radio｜深夜の特別放送「口癖と年賀状、作ってみた！」", url:"https://note.com/bitco_mojihokori/n/n016d5902fe7b"},
     {author:"わかモン", title:"【お題発表】お正月まで待てない！！みんなで楽しむ新春創作びより✨️🌱日常びより「2027」", url:"https://note.com/wakamon_manga/n/nb5c2170d7e87"},
     {author:"遊流亭よたろう", title:"年末年始、募集してる企画。", url:"https://note.com/4i1d0m6k/n/n29d2851bcfca", tag:"紹介"},
@@ -96,17 +138,17 @@
     {author:"すいりうのーと", title:"2027年にやってみたいこと！！【有料記事書きたい！！｜日常びより】＋年賀状！", url:"https://note.com/suiriu_noote2222/n/n22dcab01112f"},
     {author:"ちょびチョコ", title:"ひと足早く、ちょびチョコから年賀状をお届けします。チョコ、晴れ着でも通常営業です。", url:"https://note.com/juicy_azalea1208/n/na231ced1d393"},
     {author:"おれくん", title:"3行抱負＆ラップ＆お知らせ＆年賀状｜2027｜日常びより", url:"https://note.com/fit_gibbon865/n/nbc02660406c8"},
-{author:"ラナ", title:"お正月まで待てなーーーい❣️ 年賀状企画巡り🎍🌺｜広告塔ver2✨｜ラナ🌺　相互フォローで盛りあがろう💪", url:"https://note.com/kocori256/n/n2baf5c2e9ea5"},
-{author:"KIKI", title:"🌺注目ーーー！ラキナさん、しゃも次郎さん、よるねるさんの合同企画に参加しまーす！🌺", url:"https://note.com/kiki928/n/nbda5a6089bd1", tag:"紹介"}, 
-    {author:"AIU(アイユ)", title:"【2027年】note新春企画ガイド｜書いて、遊んで、つながるお正月。", url:"https://note.com/iyou_mu/n/na5b051d08e80", tag:"紹介"},  {
-      author:"神成 轟", title:"我、神成。神の采配により降臨した。", url:"https://note.com/go_kaminari/n/na3a3b94a796e"}
+    {author:"ラナ", title:"お正月まで待てなーーーい❣️ 年賀状企画巡り🎍🌺｜広告塔ver2✨｜ラナ🌺　相互フォローで盛りあがろう💪", url:"https://note.com/kocori256/n/n2baf5c2e9ea5"},
+    {author:"KIKI", title:"🌺注目ーーー！ラキナさん、しゃも次郎さん、よるねるさんの合同企画に参加しまーす！🌺", url:"https://note.com/kiki928/n/nbda5a6089bd1", tag:"紹介"},
+    {author:"AIU(アイユ)", title:"【2027年】note新春企画ガイド｜書いて、遊んで、つながるお正月。", url:"https://note.com/iyou_mu/n/na5b051d08e80", tag:"紹介"},
+    {author:"神成 轟", title:"我、神成。神の采配により降臨した。", url:"https://note.com/go_kaminari/n/na3a3b94a796e"}
   ];
   const list = document.getElementById('roster');
   const empty = document.getElementById('empty');
   const q = document.getElementById('q');
-    const PAGE_SIZE = 20;
-    let page = 1;
-    const pager = document.getElementById('pager');
+  const PAGE_SIZE = 20;
+  let page = 1;
+  const pager = document.getElementById('pager');
   function render(){
     const word = q.value.trim();
     const rows = PARTICIPANTS.filter(p => !word || p.author.includes(word) || p.title.includes(word));
@@ -120,14 +162,29 @@
     if (PARTICIPANTS.length && !rows.length) empty.textContent = '見つかりませんでした。';
     if (!rows.length || pages <= 1) { pager.innerHTML = ''; return; }
     pager.innerHTML =
-        '<button type="button" id="prev"' + (page <= 1 ? ' disabled' : '') + '>← 前へ</button>' +
+      '<button type="button" id="prev"' + (page <= 1 ? ' disabled' : '') + '>← 前へ</button>' +
       '<span>' + page + ' / ' + pages + ' ページ（全' + rows.length + '件）</span>' +
       '<button type="button" id="next"' + (page >= pages ? ' disabled' : '') + '>次へ →</button>';
     document.getElementById('prev').addEventListener('click', () => { page--; render(); });
     document.getElementById('next').addEventListener('click', () => { page++; render(); });
   }
-q.addEventListener('input', () => { page = 1; render(); });
+  q.addEventListener('input', () => { page = 1; render(); });
   render();
+  var mqStop = false, mqHover = false, mqTouch = false;
+  var mq = document.getElementById('marquee');
+  var mtrack = document.getElementById('mtrack');
+  (function mqLoop(){
+    if (mq && !mqStop && !mqHover && !mqTouch && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var half = mtrack.scrollWidth / 2;
+      if (half > mq.clientWidth) { mq.scrollLeft += 0.6; if (mq.scrollLeft >= half) mq.scrollLeft -= half; }
+    }
+    requestAnimationFrame(mqLoop);
+  })();
+  document.getElementById('mqToggle').addEventListener('click', function(){ mqStop = !mqStop; this.textContent = mqStop ? '流れを動かす' : '流れを止める'; });
+  mq.addEventListener('pointerenter', function(){ mqHover = true; });
+  mq.addEventListener('pointerleave', function(){ mqHover = false; mqTouch = false; });
+  mq.addEventListener('pointerdown', function(){ mqTouch = true; });
+  ['pointerup','pointercancel'].forEach(function(ev){ mq.addEventListener(ev, function(){ mqTouch = false; }); });
 </script>
 </body>
 </html>
