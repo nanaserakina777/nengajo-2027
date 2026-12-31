@@ -469,3 +469,28 @@ if(typeof mqShuffle==="function") mqShuffle();
 }
 })();
 </script>
+
+<script>
+// 2026-12-31 追加分（イズミ / ふわふわくわちゃん）
+(function(){
+PARTICIPANTS.push(
+{author:"イズミ",title:"年賀状プロンプトで、遊んでみた",url:"https://note.com/ample_alpaca1757/n/n5b72ff4bf61b"},
+{author:"ふわふわくわちゃん",title:"定期定例フライング🎍謹賀新年 2027",url:"https://note.com/fuwafuwakuwachan/n/n7df1c301696d"}
+);
+if(typeof render==="function")render();
+document.querySelectorAll("h2").forEach(function(h){if(h.textContent.indexOf("ギャラリー")>-1)h.textContent=h.textContent.replace("26枚","30枚");});
+var track=document.getElementById("mtrack");
+if(track){
+var first=[].slice.call(track.querySelectorAll(".mcard:not([aria-hidden])"));
+var last=first[first.length-1];
+var data=[
+["https://note.com/ample_alpaca1757/n/n5b72ff4bf61b","https://assets.st-note.com/img/1798595310-bxD1wU5YpejOBIGPsC47lrn3.png?width=1200","イズミ"],
+["https://note.com/ample_alpaca1757/n/n5b72ff4bf61b","https://assets.st-note.com/img/1798725898-kBIj3guMYAsFnZvQXpDSKeGJ.png?width=1200","イズミ"],
+["https://note.com/fuwafuwakuwachan/n/n7df1c301696d","https://assets.st-note.com/img/1798709513-XGTAd2sVuOJf3U6lkS0WhbQH.png?width=1200","ふわふわくわちゃん"],
+["https://note.com/fuwafuwakuwachan/n/n7df1c301696d","https://assets.st-note.com/img/1798709941-T7walc36xqAoOYSynXeVBf8Q.png?width=1200","ふわふわくわちゃん"]
+];
+data.forEach(function(d){var a=document.createElement("a");a.className="mcard";a.href=d[0];a.target="_blank";a.rel="noopener";a.innerHTML='<img src="'+d[1]+'" alt="'+d[2]+'さんの年賀状" loading="lazy"><span class="mname">'+d[2]+'</span>';if(last&&last.parentNode)last.parentNode.insertBefore(a,last.nextSibling);else track.appendChild(a);last=a;});
+if(typeof mqShuffle==="function")mqShuffle();
+}
+})();
+</script>
