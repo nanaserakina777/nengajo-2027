@@ -445,3 +445,27 @@ if(typeof mqShuffle==="function") mqShuffle();
 }
 })();
 </script>
+<script>
+// 2026-12-31 追加分（修正：配列名は PARTICIPANTS）
+(function(){
+PARTICIPANTS.push(
+{author:"ゆるみん",title:"2027、明けましておめでとうございます！",url:"https://note.com/namake_yurumin/n/n60ccdcd116b2"},
+{author:"ホーヒーフ",title:"ひとあし早く年賀状 可愛い切手やハガキ、福袋まで 日常びより｜2027",url:"https://note.com/ho_hi_fu/n/n5bfd88678038"},
+{author:"ナタ",title:"【#大当年賀2027】住所は知らん。名前はわかる。",url:"https://note.com/forty_new_life/n/n1a9ccffa1311"}
+);
+if(typeof render==="function") render();
+document.querySelectorAll("h2").forEach(function(h){if(h.textContent.indexOf("ギャラリー")>-1)h.textContent=h.textContent.replace("23枚","26枚");});
+var track=document.getElementById("mtrack");
+if(track){
+var first=[].slice.call(track.querySelectorAll(".mcard:not([aria-hidden])"));
+var last=first[first.length-1];
+var data=[
+["https://note.com/namake_yurumin/n/n60ccdcd116b2","https://assets.st-note.com/img/1798693932-jm2yvCndKYe6MJlwLkz0rHGP.png?width=1200","ゆるみん"],
+["https://note.com/ho_hi_fu/n/n5bfd88678038","https://assets.st-note.com/img/1798704439-pwAyERSZmud8NxOqFBb0X42L.jpg?width=1200","ホーヒーフ"],
+["https://note.com/forty_new_life/n/n1a9ccffa1311","https://assets.st-note.com/img/1798743586-0fW3k9G3qzJtP4YQ7f2X5h0?width=1200","ナタ"]
+];
+data.forEach(function(d){var a=document.createElement("a");a.className="mcard";a.href=d[0];a.target="_blank";a.rel="noopener";a.innerHTML='<img src="'+d[1]+'" alt="'+d[2]+'さんの年賀状" loading="lazy"><span class="mname">'+d[2]+'</span>';last.after(a);last=a;});
+if(typeof mqShuffle==="function") mqShuffle();
+}
+})();
+</script>
