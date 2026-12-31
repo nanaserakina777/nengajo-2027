@@ -513,3 +513,27 @@ PARTICIPANTS.push(
 ["https://note.com/itagami_mawashi/n/n4f4d11930e49","https://assets.st-note.com/img/1798546268-7z8Uc1q4M1rW0Gf2i1yK2oW.jpg?width=1200","いたがみまわし"]
 ];data.forEach(function(r){GALLERY.push({url:r[0],src:r[1],author:r[2]});});render();})();
 </script>
+<!-- 2027-01-01 追加分の反映修正（名簿の再描画とギャラリー追加） -->
+<script>
+(function(){
+if(typeof render==="function")render();
+var track=document.getElementById("mtrack");
+if(track){
+var first=[].slice.call(track.querySelectorAll(".mcard:not([aria-hidden])"));
+var last=first[first.length-1];
+var data=[
+["https://note.com/sana2525note/n/n38297d1a34d8","https://assets.st-note.com/img/1798605808-U7VMxosK95LyrJ0DdtwgvhiI.png?width=1200","Sana"],
+["https://note.com/mai_kakeibo/n/n350158b13813","https://assets.st-note.com/img/1798682428-lJjTuQf9M3a0W7f6WjWwUuC.png?width=1200","まい家計簿🐿️"],
+["https://note.com/super_fox6560m8/n/n0b24a77b5e1e","https://assets.st-note.com/img/1798620795-VzWxOe6EjZDycY5m17kKMUTS.jpg?width=1200","Mariaブルーム🌸"],
+["https://note.com/super_fox6560m8/n/n0b24a77b5e1e","https://assets.st-note.com/img/1798620796-yrBX8nQFK9c3oG5wtDA67dxl.jpg?width=1200","Mariaブルーム🌸"],
+["https://note.com/kazuma3924/n/n102f5d16e726","https://assets.st-note.com/img/1798520815-dPUzF2dJ7fD7X4W4HkD3v6f.png?width=1200","kazuma"],
+["https://note.com/kazuma3924/n/n102f5d16e726","https://assets.st-note.com/img/1798521462-f7GqJ4VhD6Fh0fAofW3F1m6.jpg?width=1200","kazuma"],
+["https://note.com/itagami_mawashi/n/n4f4d11930e49","https://assets.st-note.com/img/1798546268-7z8Uc1q4M1rW0Gf2i1yK2oW.jpg?width=1200","いたがみまわし"]
+];
+data.forEach(function(d){var a=document.createElement('a');a.className='mcard';a.href=d[0];a.target='_blank';a.rel='noopener';var img=document.createElement('img');img.src=d[1];img.alt=d[2];img.loading='lazy';a.appendChild(img);var s=document.createElement('span');s.textContent=d[2];a.appendChild(s);track.insertBefore(a,last.nextSibling);});
+if(typeof mqShuffle==="function")mqShuffle(1);
+if(typeof mqShuffle==="function")mqShuffle(0);
+}
+document.querySelectorAll("h2").forEach(function(h){if(h.textContent.indexOf("ギャラリー")===0)h.textContent="ギャラリー 37枚（1枚目はnote記事へ）";});
+})();
+</script>
