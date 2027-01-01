@@ -614,3 +614,32 @@ data.forEach(function(d){var a=document.createElement('a');a.className='mcard';a
 document.querySelectorAll("h2").forEach(function(h){if(h.textContent.indexOf("ギャラリー")>-1)h.textContent="ギャラリー 48枚（1枚目はnote記事へ）";});
 })();
 </script>
+
+
+<!-- 2027-01-01 追加分（うさこ / さやきち@隠居マネージャー / 桃香 / 碧羽） -->
+<script>
+PARTICIPANTS.push(
+{author:"うさこ｜現場女子",title:"#69｜うさこと迎える初めてのお正月",url:"https://note.com/usako_log/n/nf800a648caf2"},
+{author:"さやきち@隠居マネージャー",title:"🎍謹賀新年🎍本年もどうぞよろしくお願いします",url:"https://note.com/sayakichi_dq/n/nb3aa949393ff"},
+{author:"桃香",title:"あけましておめでとう♡ 年賀状と変身プロンプト、桃香の声も聞いてくれる？",url:"https://note.com/momoka_kawaii/n/nf443c7f997d5"},
+{author:"碧羽",title:"🎍 2027年もよろしくね！一歩ずつ歩んでいこう🐧",url:"https://note.com/with_aoba/n/n9e7bbc3f6240"}
+);
+</script>
+<script>
+(function(){
+if(typeof render==="function")render();
+var track=document.getElementById("mtrack");
+if(track){
+var first=[].slice.call(track.querySelectorAll(".mcard:not([aria-hidden])"));
+var last=first[first.length-1];
+var data=[
+["https://note.com/usako_log/n/nf800a648caf2","https://assets.st-note.com/production/uploads/images/359874259/rectangle_large_type_2_4ebe0cf7740020c35e3264db4e94c39f.png?width=1200","うさこ｜現場女子"],
+["https://note.com/sayakichi_dq/n/nb3aa949393ff","https://assets.st-note.com/production/uploads/images/357890367/rectangle_large_type_2_d6d00ba4d2a4e777c06340819e9254b2.png?width=1200","さやきち@隠居マネージャー"],
+["https://note.com/momoka_kawaii/n/nf443c7f997d5","https://assets.st-note.com/production/uploads/images/358372085/rectangle_large_type_2_6957cc5cc040d33fdb038851de925aca.png?width=1200","桃香"],
+["https://note.com/with_aoba/n/n9e7bbc3f6240","https://assets.st-note.com/production/uploads/images/359918408/rectangle_large_type_2_e30fa64dcbc41e18efbf8c0b8ec4415d.jpg?width=1200","碧羽"]
+];
+data.forEach(function(d){var a=document.createElement('a');a.className='mcard';a.href=d[0];a.target='_blank';a.rel='noopener';a.innerHTML='<span class="mimg"><img src="'+d[1]+'" alt="'+d[2]+'さんの年賀状"></span><span class="mname">'+d[2]+'</span>';track.insertBefore(a,last.nextSibling);}
+}
+document.querySelectorAll("h2").forEach(function(h){if(h.textContent.indexOf("ギャラリー")>-1)h.textContent="ギャラリー 52枚（1枚目はnote記事へ）";});
+})();
+</script>
