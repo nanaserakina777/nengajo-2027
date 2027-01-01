@@ -590,3 +590,27 @@ if(typeof mqShuffle==="function")mqShuffle(0);
 document.querySelectorAll("h2").forEach(function(h){if(h.textContent.indexOf("ギャラリー")===0)h.textContent="ギャラリー 46枚（1枚目はnote記事へ）";});
 })();
 </script>
+
+<!-- 2027-01-01 追加分（春翠葉 / しいねる） -->
+<script>
+PARTICIPANTS.push(
+{author:"春翠葉",title:"あけましておめでとうございます！",url:"https://note.com/syunsuiyou/n/n410c6f63d76b"},
+{author:"しいねる",title:"明けましておめでとうございます｜2687年も思考を掘ります",url:"https://note.com/nekonium_299/n/n079dcdfe95b6"}
+);
+</script>
+<script>
+(function(){
+if(typeof render==="function")render();
+var track=document.getElementById("mtrack");
+if(track){
+var first=[].slice.call(track.querySelectorAll(".mcard:not([aria-hidden])"));
+var last=first[first.length-1];
+var data=[
+["https://note.com/syunsuiyou/n/n410c6f63d76b","https://assets.st-note.com/img/1798782111-OXfiw2HIeP84b9SNDzdrRxBk.png?width=1200","春翠葉"],
+["https://note.com/nekonium_299/n/n079dcdfe95b6","https://assets.st-note.com/img/1798786757-BcxfkLGnjgd2yvXE1ITMi9e4.png?width=1200","しいねる"]
+];
+data.forEach(function(d){var a=document.createElement('a');a.className='mcard';a.href=d[0];a.target='_blank';a.rel='noopener';a.innerHTML='<span class="mimg"><img src="'+d[1]+'" alt="'+d[2]+'さんの年賀状" loading="lazy"></span><span class="mname">'+d[2]+'</span>';last.after(a);last=a;});
+}
+document.querySelectorAll("h2").forEach(function(h){if(h.textContent.indexOf("ギャラリー")>-1)h.textContent="ギャラリー 48枚（1枚目はnote記事へ）";});
+})();
+</script>
