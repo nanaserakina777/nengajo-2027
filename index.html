@@ -733,3 +733,28 @@ document.querySelectorAll("h2").forEach(function(h){if(h.textContent.indexOf("�
 // 2027-01-02 修正：ギャラリー見出しの枚数を56枚に更新（まめこ追加分）
 (function(){document.querySelectorAll("h2").forEach(function(h){if(h.textContent.indexOf("ギャラリー")===0){h.textContent=h.textContent.replace("55枚","56枚");}});})();
 </script>
+
+<!-- 2027-01-02 追加分：EMANON / 羊毛の魔女パレット🐏（通常） -->
+<script>
+PARTICIPANTS.push(
+{author:"EMANON",title:"【謹賀新年】🎍未年の年賀状を作りました🎍大当たり年賀状",url:"https://note.com/lithe_zebra6705/n/naccbd95beaed"},
+{author:"羊毛の魔女パレット🐏",title:"【🎉企画参加】魔女パレットの年賀状と、少し先の未来",url:"https://note.com/novel_woolpallet/n/nfbe9d2139938"}
+);
+if(typeof render==="function") render();
+</script>
+<script>
+(function(){
+var track=document.getElementById("mtrack");
+if(track){
+var first=[].slice.call(track.querySelectorAll(".mcard:not([aria-hidden])"));
+var last=first[first.length-1];
+var data=[
+["https://note.com/lithe_zebra6705/n/naccbd95beaed","https://assets.st-note.com/img/1798880731-xlrwYa3M5ZW79oj1IvLhzCu8.png?width=1200","EMANON"],
+["https://note.com/novel_woolpallet/n/nfbe9d2139938","https://assets.st-note.com/img/1798876141-p5QgJk1lO8oGKyC6U8b0mC8.jpg?width=1200","羊毛の魔女パレット🐏"]
+];
+data.forEach(function(d){var a=document.createElement('a');a.className='mcard';a.href=d[0];a.target='_blank';a.rel='noopener';a.innerHTML='<span class="mimg"><img src="'+d[1]+'" alt="'+d[2]+'さんの年賀状" loading="lazy"></span><span class="mname">'+d[2]+'</span>';last.after(a);last=a;});
+}
+if(typeof mqShuffle==="function") mqShuffle();
+document.querySelectorAll("h2").forEach(function(h){if(h.textContent.indexOf("ギャラリー")>-1)h.textContent=h.textContent.replace("56枚","58枚");});
+})();
+</script>
