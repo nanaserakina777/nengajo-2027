@@ -715,3 +715,17 @@ if(typeof mqShuffle==="function")mqShuffle();
 document.querySelectorAll("h2").forEach(function(h){if(h.textContent.indexOf("ギャラリー")>-1)h.textContent="ギャラリー 55枚（1枚目はnote記事へ）";});
 })();
 </script>
+<script>
+// 2027-01-02 追加分：まめこ（通常）
+(function(){
+PARTICIPANTS.push({author:"まめこ",title:"2027年、年女になりました！今年もよろしくお願いします🐑",url:"https://note.com/loyal_violet6423/n/n5065121c7d7c"});
+if(typeof render==="function") render();
+var track=document.getElementById("mtrack");
+if(track){
+var data=[["https://note.com/loyal_violet6423/n/n5065121c7d7c","https://assets.st-note.com/img/1798659509-zfA1Jz6zN8k5T4j7n3E2rQ7M.png?width=1200","まめこ"]];
+data.forEach(function(d){var a=document.createElement("a");a.className="mcard";a.href=d[0];a.target="_blank";a.rel="noopener";var im=document.createElement("img");im.src=d[1];im.alt=d[2]+"さんの年賀状";im.loading="lazy";a.appendChild(im);var sp=document.createElement("span");sp.textContent=d[2];a.appendChild(sp);track.appendChild(a);});
+if(typeof mqShuffle==="function") mqShuffle();
+}
+document.querySelectorAll("h2").forEach(function(h){if(h.textContent.indexOf("年賀状ギャラリー")===0){h.textContent=h.textContent.replace(/（.*?）/,"（"+document.querySelectorAll(".mcard").length+"枚）");}});
+})();
+</script>
