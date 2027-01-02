@@ -663,3 +663,36 @@ data.forEach(function(d){var a=document.createElement('a');a.className='mcard';a
 document.querySelectorAll("h2").forEach(function(h){if(h.textContent.indexOf("ギャラリー")>-1)h.textContent="ギャラリー 52枚（1枚目はnote記事へ）";});
 })();
 </script>
+<!-- 2027-01-02追記：前回2027-01-01 21:27以降の新規3件（通常） -->
+<script>
+PARTICIPANTS.push(
+{author:"やまこん", title:"あ🐑け🐑ま🐑し🐑て🐑お🐑め🐑で🐑と🐑う🐑ご🐑ざ🐑い🐑ま🐑す", url:"https://note.com/fond_holly3483/n/nf1a35568fe2b"},
+{author:"ぼん太&キミ", title:"妄想日記:裏「ランページ15〜謹賀新年〜」", url:"https://note.com/bonta_kimi/n/n00641a2ae6a1"},
+{author:"CNA運営｜Bosotto", title:"【Bosotto独り言】＃24", url:"https://note.com/grand_daisy8632/n/n832cbaf2b21f"}
+);
+if (typeof render === 'function') { try { render(); } catch(e) {} }
+</script>
+<script>
+(function(){
+  var data = [
+    ["https://note.com/fond_holly3483/n/nf1a35568fe2b", "https://assets.st-note.com/img/1798846322-ZkJ4sqTU0ravDtpyhfHgKd58.png?width=1200", "やまこん"],
+    ["https://note.com/bonta_kimi/n/n00641a2ae6a1", "https://assets.st-note.com/img/1798797389-OhEYZxmyVCe6lPqrA7ouigTG.png?width=1200", "ぼん太&キミ"],
+    ["https://note.com/grand_daisy8632/n/n832cbaf2b21f", "https://assets.st-note.com/img/1798804173-lHYCyLQWzFio54hSKxf017dD.png?width=1200", "CNA運営｜Bosotto"]
+  ];
+  var grid = document.querySelector('#galleryGrid') || document.querySelector('.gallery-grid') || document.querySelector('#gallery .grid') || document.querySelector('#gallery');
+  if (grid) {
+    data.forEach(function(row){
+      var a = document.createElement('a');
+      a.href = row[0]; a.target = '_blank'; a.rel = 'noopener'; a.className = 'gallery-card';
+      var img = document.createElement('img');
+      img.src = row[1]; img.alt = row[2]; img.loading = 'lazy';
+      a.appendChild(img);
+      var span = document.createElement('span'); span.textContent = row[2]; a.appendChild(span);
+      var last = grid.querySelector('.gallery-card:last-child');
+      if (last) last.after(a); else grid.appendChild(a);
+    });
+  }
+  var h2 = Array.prototype.slice.call(document.querySelectorAll('h2')).find(function(h){ return h.textContent.indexOf('ギャラリー') > -1; });
+  if (h2) h2.textContent = 'ギャラリー 55枚（1枚目はnote記事へ）';
+})();
+</script>
