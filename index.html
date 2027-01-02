@@ -729,3 +729,7 @@ if(typeof mqShuffle==="function") mqShuffle();
 document.querySelectorAll("h2").forEach(function(h){if(h.textContent.indexOf("年賀状ギャラリー")===0){h.textContent=h.textContent.replace(/（.*?）/,"（"+document.querySelectorAll(".mcard").length+"枚）");}});
 })();
 </script>
+<script>
+// 2027-01-02 修正：ギャラリー見出しの枚数を56枚に更新（まめこ追加分）
+(function(){document.querySelectorAll("h2").forEach(function(h){if(h.textContent.indexOf("ギャラリー")===0){h.textContent=h.textContent.replace("55枚","56枚");}});})();
+</script>
