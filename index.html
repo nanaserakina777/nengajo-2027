@@ -696,3 +696,22 @@ if (typeof render === 'function') { try { render(); } catch(e) {} }
   if (h2) h2.textContent = 'ギャラリー 55枚（1枚目はnote記事へ）';
 })();
 </script>
+<!-- 2027-01-02修正：ギャラリー3件を従来方式（mtrack / .mcard）で追加 -->
+<script>
+(function(){
+var track=document.getElementById("mtrack");
+if(track){
+var first=[].slice.call(track.querySelectorAll(".mcard:not([aria-hidden])"));
+var last=first[first.length-1];
+var data=[
+["https://note.com/fond_holly3483/n/nf1a35568fe2b","https://assets.st-note.com/img/1798846322-ZkJ4sqTU0ravDtpyhfHgKd58.png?width=1200","やまこん"],
+["https://note.com/bonta_kimi/n/n00641a2ae6a1","https://assets.st-note.com/img/1798797389-OhEYZxmyVCe6lPqrA7ouigTG.png?width=1200","ぼん太&キミ"],
+["https://note.com/grand_daisy8632/n/n832cbaf2b21f","https://assets.st-note.com/img/1798804173-lHYCyLQWzFio54hSKxf017dD.png?width=1200","CNA運営｜Bosotto"]
+];
+data.forEach(function(d){var a=document.createElement('a');a.className='mcard';a.href=d[0];a.target='_blank';a.rel='noopener';a.innerHTML='<span class="mimg"><img src="'+d[1]+'" alt="'+d[2]+'さんの年賀状" loading="lazy"></span><span class="mname">'+d[2]+'</span>';last.after(a);last=a;});
+}
+if(typeof mqShuffle==="function")mqShuffle();
+if(typeof mqShuffle==="function")mqShuffle();
+document.querySelectorAll("h2").forEach(function(h){if(h.textContent.indexOf("ギャラリー")>-1)h.textContent="ギャラリー 55枚（1枚目はnote記事へ）";});
+})();
+</script>
